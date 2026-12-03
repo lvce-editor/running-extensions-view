@@ -2,6 +2,7 @@ import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
 export const name = 'running-extensions-view-context-menu'
 
+// The Chromium run covers this context-menu fixture. WebKit coverage remains pending.
 export const skip = ['webkit'] as const
 
 export const test: Test = async ({ Command, expect, Locator, RunningExtensions }: TestApi) => {

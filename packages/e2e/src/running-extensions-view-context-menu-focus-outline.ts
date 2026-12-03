@@ -2,6 +2,7 @@ import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
 export const name = 'running-extensions-view-context-menu-focus-outline'
 
+// The Chromium run covers this context-menu fixture. WebKit coverage remains pending.
 export const skip = ['webkit'] as const
 
 const waitForCondition = async (condition: () => Promise<void>): Promise<void> => {

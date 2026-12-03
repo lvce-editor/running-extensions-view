@@ -1,3 +1,4 @@
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { RunningExtensionsState } from '../RunningExtensionsState/RunningExtensionsState.ts'
 import * as DiffType from '../DiffType/DiffType.ts'
 import { renderCss } from '../RenderCss/RenderCss.ts'
@@ -6,7 +7,7 @@ import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 import { renderIncremental } from '../RenderIncremental/RenderIncremental.ts'
 import * as RunningExtensionsStates from '../RunningExtensionsStates/RunningExtensionsStates.ts'
 
-const getRenderer = (diffType: number): ((oldState: RunningExtensionsState, newState: RunningExtensionsState) => readonly any[]) => {
+const getRenderer = (diffType: number): ((oldState: RunningExtensionsState, newState: RunningExtensionsState) => RenderCommand) => {
   switch (diffType) {
     case DiffType.RenderCss:
       return renderCss
@@ -19,7 +20,7 @@ const getRenderer = (diffType: number): ((oldState: RunningExtensionsState, newS
   }
 }
 
-export const render2 = (uid: number, diffResult: readonly number[]): readonly any[] | Promise<readonly any[]> => {
+export const render2 = (uid: number, diffResult: readonly number[]): readonly RenderCommand[] | Promise<readonly RenderCommand[]> => {
   const { newState, oldState } = RunningExtensionsStates.get(uid)
   RunningExtensionsStates.set(uid, newState, newState)
   const commands = diffResult.map((diffType) => getRenderer(diffType)(oldState, newState))
@@ -27,7 +28,7 @@ export const render2 = (uid: number, diffResult: readonly number[]): readonly an
   return renderDirect(uid, commands)
 }
 
-const renderDirect = async (uid: number, commands: readonly any[]): Promise<readonly any[]> => {
+const renderDirect = async (uid: number, commands: readonly RenderCommand[]): Promise<readonly RenderCommand[]> => {
   const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, commands)
   return [['Viewlet.commitPending', uid, transactionId]]
 }
