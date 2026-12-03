@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { handleContextMenu } from '../src/parts/HandleContextMenu/HandleContextMenu.ts'
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
-import { createRunningExtension, createRunningExtensionsState } from './RunningExtensionsFixtures.ts'
+import { createRunningExtension, createRunningExtensionsState } from '../test-fixtures/RunningExtensionsFixtures.ts'
 
 const state = createRunningExtensionsState({
   extensions: [createRunningExtension('sample.extension'), createRunningExtension('other.extension')],

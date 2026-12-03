@@ -1,7 +1,7 @@
 import { expect, test } from '@jest/globals'
 import type { RunningExtension } from '../src/parts/RunningExtension/RunningExtension.ts'
 import { setExtensions } from '../src/parts/SetExtensions/SetExtensions.ts'
-import { createRunningExtensionsState } from './RunningExtensionsFixtures.ts'
+import { createRunningExtensionsState } from '../test-fixtures/RunningExtensionsFixtures.ts'
 
 const createExtension = (id: string, name: unknown): RunningExtension => {
   return {

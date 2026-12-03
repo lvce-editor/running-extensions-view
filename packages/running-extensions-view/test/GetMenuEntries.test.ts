@@ -3,7 +3,7 @@ import { MenuItemFlags } from '@lvce-editor/constants'
 import { getMenuEntries } from '../src/parts/GetMenuEntries/GetMenuEntries.ts'
 import { getMenuEntryIds } from '../src/parts/GetMenuEntryIds/GetMenuEntryIds.ts'
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
-import { createRunningExtension, createRunningExtensionsState } from './RunningExtensionsFixtures.ts'
+import { createRunningExtension, createRunningExtensionsState } from '../test-fixtures/RunningExtensionsFixtures.ts'
 
 test('returns the running extension menu in electron', () => {
   const entries = getMenuEntries(

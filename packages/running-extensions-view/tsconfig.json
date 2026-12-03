@@ -23,5 +23,5 @@
     "noUncheckedSideEffectImports": true,
     "exactOptionalPropertyTypes": true
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "test-fixtures"]
 }

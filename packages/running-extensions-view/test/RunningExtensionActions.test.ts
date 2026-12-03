@@ -6,7 +6,7 @@ import { disableWorkspace } from '../src/parts/DisableWorkspace/DisableWorkspace
 import { reportIssue } from '../src/parts/ReportIssue/ReportIssue.ts'
 import { startProfile } from '../src/parts/StartProfile/StartProfile.ts'
 import { takeHeapSnapshot } from '../src/parts/TakeHeapSnapshot/TakeHeapSnapshot.ts'
-import { createRunningExtension, createRunningExtensionsState } from './RunningExtensionsFixtures.ts'
+import { createRunningExtension, createRunningExtensionsState } from '../test-fixtures/RunningExtensionsFixtures.ts'
 
 const state = createRunningExtensionsState({
   extensions: [createRunningExtension('sample.extension', { isolated: true })],
