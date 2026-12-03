@@ -1,9 +1,10 @@
 import { ViewletCommand } from '@lvce-editor/constants'
 import { diffTree } from '@lvce-editor/virtual-dom-worker'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { RunningExtensionsState } from '../RunningExtensionsState/RunningExtensionsState.ts'
 import { getRunningExtensionsVirtualDom } from '../GetRunningExtensionsVirtualDom/GetRunningExtensionsVirtualDom.ts'
 
-export const renderIncremental = (oldState: RunningExtensionsState, newState: RunningExtensionsState): readonly any[] => {
+export const renderIncremental = (oldState: RunningExtensionsState, newState: RunningExtensionsState): RenderCommand => {
   const oldDom = getRunningExtensionsVirtualDom(
     oldState.extensions,
     oldState.loaded,

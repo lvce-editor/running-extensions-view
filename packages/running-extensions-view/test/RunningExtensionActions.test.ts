@@ -6,11 +6,12 @@ import { disableWorkspace } from '../src/parts/DisableWorkspace/DisableWorkspace
 import { reportIssue } from '../src/parts/ReportIssue/ReportIssue.ts'
 import { startProfile } from '../src/parts/StartProfile/StartProfile.ts'
 import { takeHeapSnapshot } from '../src/parts/TakeHeapSnapshot/TakeHeapSnapshot.ts'
+import { createRunningExtension, createRunningExtensionsState } from './RunningExtensionsFixtures.ts'
 
-const state = {
-  extensions: [{ id: 'sample.extension', isolated: true }],
+const state = createRunningExtensionsState({
+  extensions: [createRunningExtension('sample.extension', { isolated: true })],
   platform: 2,
-} as any
+})
 
 test('copyId writes the selected extension id', async () => {
   using mockRpc = ClipBoardWorker.registerMockRpc({
@@ -74,7 +75,7 @@ test('reportIssue explains that issue reporting is unsupported for an invalid re
   })
   const stateWithInvalidRepository = {
     ...state,
-    extensions: [{ id: 'sample.extension', repository: 'not-a-url' }],
+    extensions: [createRunningExtension('sample.extension', { repository: 'not-a-url' })],
   }
   await expect(reportIssue(stateWithInvalidRepository, 0)).resolves.toBe(stateWithInvalidRepository)
   expect(mockRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Reporting issues is not supported for this extension.', undefined]])
@@ -86,7 +87,7 @@ test('reportIssue opens GitHub issues externally on Electron', async () => {
   })
   const stateWithRepository = {
     ...state,
-    extensions: [{ id: 'sample.extension', repository: 'https://github.com/example/sample-extension' }],
+    extensions: [createRunningExtension('sample.extension', { repository: 'https://github.com/example/sample-extension' })],
   }
   await expect(reportIssue(stateWithRepository, 0)).resolves.toBe(stateWithRepository)
   expect(mockRpc.invocations).toEqual([['Open.openExternal', 'https://github.com/example/sample-extension/issues']])
@@ -98,7 +99,7 @@ test('reportIssue opens GitHub issues in a new browser tab', async () => {
   })
   const stateWithRepository = {
     ...state,
-    extensions: [{ id: 'sample.extension', repository: 'https://github.com/example/sample-extension' }],
+    extensions: [createRunningExtension('sample.extension', { repository: 'https://github.com/example/sample-extension' })],
     platform: 1,
   }
   await expect(reportIssue(stateWithRepository, 0)).resolves.toBe(stateWithRepository)
@@ -138,7 +139,7 @@ test('startProfile profiles the extension host window for a shared extension and
   })
   const sharedExtensionHostState = {
     ...state,
-    extensions: [{ id: 'sample.extension', isolated: false }],
+    extensions: [createRunningExtension('sample.extension', { isolated: false })],
   }
 
   await expect(startProfile(sharedExtensionHostState, 0)).resolves.toBe(sharedExtensionHostState)
@@ -161,7 +162,7 @@ test('startProfile uses a custom worker name', async () => {
   })
   const stateWithCustomWorkerName = {
     ...state,
-    extensions: [{ id: 'sample.extension', isolated: true, workerName: 'Sample Extension Worker' }],
+    extensions: [createRunningExtension('sample.extension', { isolated: true, workerName: 'Sample Extension Worker' })],
   }
 
   await startProfile(stateWithCustomWorkerName, 0)
@@ -274,7 +275,7 @@ test('takeHeapSnapshot uses a custom worker name', async () => {
   })
   const stateWithCustomWorkerName = {
     ...state,
-    extensions: [{ id: 'sample.extension', isolated: true, workerName: 'Sample Extension Worker' }],
+    extensions: [createRunningExtension('sample.extension', { isolated: true, workerName: 'Sample Extension Worker' })],
   }
 
   await takeHeapSnapshot(stateWithCustomWorkerName, 0)
@@ -343,7 +344,7 @@ test('takeHeapSnapshot is unavailable for shared extension hosts', async () => {
   using mockRpc = RendererWorker.registerMockRpc({})
   const sharedExtensionHostState = {
     ...state,
-    extensions: [{ id: 'sample.extension', isolated: false }],
+    extensions: [createRunningExtension('sample.extension', { isolated: false })],
   }
 
   await takeHeapSnapshot(sharedExtensionHostState, 0)

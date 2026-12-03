@@ -1,14 +1,15 @@
 import { expect, test } from '@jest/globals'
 import { handleBlur } from '../src/parts/HandleBlur/HandleBlur.ts'
+import { createRunningExtensionsState } from './RunningExtensionsFixtures.ts'
 
 test('clears the context menu focus outline', () => {
-  const state = {
+  const state = createRunningExtensionsState({
     focusedIndex: 1,
     focusOutline: true,
-  } as any
+  })
 
   expect(handleBlur(state)).toEqual({
-    focusedIndex: 1,
+    ...state,
     focusOutline: false,
   })
 })

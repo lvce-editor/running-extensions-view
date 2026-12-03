@@ -3,9 +3,12 @@ import { MenuItemFlags } from '@lvce-editor/constants'
 import { getMenuEntries } from '../src/parts/GetMenuEntries/GetMenuEntries.ts'
 import { getMenuEntryIds } from '../src/parts/GetMenuEntryIds/GetMenuEntryIds.ts'
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
+import { createRunningExtension, createRunningExtensionsState } from './RunningExtensionsFixtures.ts'
 
 test('returns the running extension menu in electron', () => {
-  const entries = getMenuEntries({ extensions: [{ id: 'sample.extension', isolated: true }], focusedIndex: 0, platform: 2 } as any)
+  const entries = getMenuEntries(
+    createRunningExtensionsState({ extensions: [createRunningExtension('sample.extension', { isolated: true })], focusedIndex: 0, platform: 2 }),
+  )
   expect(entries).toEqual([
     { args: [0], command: 'RunningExtensions.copyId', flags: MenuItemFlags.None, id: 'copyId', label: 'Copy id (sample.extension)' },
     { args: [0], command: 'RunningExtensions.reportIssue', flags: MenuItemFlags.None, id: 'reportIssue', label: 'Report Issue' },
@@ -19,22 +22,28 @@ test('returns the running extension menu in electron', () => {
 })
 
 test('does not show the heap snapshot entry in the browser', () => {
-  const entries = getMenuEntries({ extensions: [{ id: 'sample.extension', isolated: true }], focusedIndex: 0, platform: 1 } as any)
+  const entries = getMenuEntries(
+    createRunningExtensionsState({ extensions: [createRunningExtension('sample.extension', { isolated: true })], focusedIndex: 0, platform: 1 }),
+  )
   expect(entries.map((entry) => entry.id)).not.toContain('takeHeapSnapshot')
 })
 
 test('does not show the heap snapshot entry in node', () => {
-  const entries = getMenuEntries({ extensions: [{ id: 'sample.extension', isolated: true }], focusedIndex: 0, platform: 3 } as any)
+  const entries = getMenuEntries(
+    createRunningExtensionsState({ extensions: [createRunningExtension('sample.extension', { isolated: true })], focusedIndex: 0, platform: 3 }),
+  )
   expect(entries.map((entry) => entry.id)).not.toContain('takeHeapSnapshot')
 })
 
 test('does not show the heap snapshot entry for a shared extension host', () => {
-  const entries = getMenuEntries({ extensions: [{ id: 'sample.extension', isolated: false }], focusedIndex: 0, platform: 2 } as any)
+  const entries = getMenuEntries(
+    createRunningExtensionsState({ extensions: [createRunningExtension('sample.extension', { isolated: false })], focusedIndex: 0, platform: 2 }),
+  )
   expect(entries.map((entry) => entry.id)).not.toContain('takeHeapSnapshot')
 })
 
 test('returns no entries without a focused extension', () => {
-  expect(getMenuEntries({ extensions: [], focusedIndex: -1 } as any)).toEqual([])
+  expect(getMenuEntries(createRunningExtensionsState({ extensions: [], focusedIndex: -1 }))).toEqual([])
 })
 
 test('returns the menu entry id', () => {

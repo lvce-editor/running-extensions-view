@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import type { RunningExtension } from '../src/parts/RunningExtension/RunningExtension.ts'
 import { setExtensions } from '../src/parts/SetExtensions/SetExtensions.ts'
+import { createRunningExtensionsState } from './RunningExtensionsFixtures.ts'
 
 const createExtension = (id: string, name: unknown): RunningExtension => {
   return {
@@ -14,10 +15,10 @@ const createExtension = (id: string, name: unknown): RunningExtension => {
 }
 
 test('sets the running extensions in alphabetical order', () => {
-  const state = {
+  const state = createRunningExtensionsState({
     extensions: [],
     focusedIndex: -1,
-  } as any
+  })
   const extensions = [createExtension('test.zebra', 'Zebra'), createExtension('test.alpha', 'Alpha')]
 
   expect(setExtensions(state, extensions)).toEqual({
@@ -29,18 +30,18 @@ test('sets the running extensions in alphabetical order', () => {
 })
 
 test('falls back to the extension id when the name is missing', () => {
-  const state = {
+  const state = createRunningExtensionsState({
     extensions: [],
-  } as any
+  })
   const extensions = [createExtension('test.zebra', ''), createExtension('test.alpha', undefined)]
 
   expect(setExtensions(state, extensions).extensions).toEqual([extensions[1], extensions[0]])
 })
 
 test('sorts duplicate names by extension id', () => {
-  const state = {
+  const state = createRunningExtensionsState({
     extensions: [],
-  } as any
+  })
   const extensions = [createExtension('test.zebra', 'Shared Name'), createExtension('test.alpha', 'Shared Name')]
 
   expect(setExtensions(state, extensions).extensions).toEqual([extensions[1], extensions[0]])

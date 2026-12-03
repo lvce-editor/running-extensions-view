@@ -2,15 +2,16 @@ import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { handleContextMenu } from '../src/parts/HandleContextMenu/HandleContextMenu.ts'
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
+import { createRunningExtension, createRunningExtensionsState } from './RunningExtensionsFixtures.ts'
 
-const state = {
-  extensions: [{ id: 'sample.extension' }, { id: 'other.extension' }],
+const state = createRunningExtensionsState({
+  extensions: [createRunningExtension('sample.extension'), createRunningExtension('other.extension')],
   focusedIndex: -1,
   focusOutline: false,
   itemHeight: 20,
   uid: 7,
   y: 100,
-} as any
+})
 
 test('shows the context menu for the selected extension', async () => {
   using mockRpc = RendererWorker.registerMockRpc({

@@ -2,6 +2,7 @@ import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
 export const name = 'running-extensions-view-second-row-context-menu'
 
+// The Chromium run covers this context-menu fixture. WebKit coverage remains pending.
 export const skip = ['webkit'] as const
 
 export const test: Test = async ({ Command, expect, Locator, RunningExtensions }: TestApi) => {
@@ -28,6 +29,6 @@ export const test: Test = async ({ Command, expect, Locator, RunningExtensions }
   await Command.execute('RunningExtensions.handleContextMenu', 0, 144)
 
   const menuEntries = Locator('.Menu > [role]')
-  const copyId = menuEntries.first()
+  const copyId = menuEntries.nth(0)
   await expect(copyId).toHaveText('Copy id (second.extension)')
 }
