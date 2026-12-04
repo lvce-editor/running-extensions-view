@@ -1,9 +1,9 @@
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { RunningExtensionsState } from '../RunningExtensionsState/RunningExtensionsState.ts'
 import * as DiffType from '../DiffType/DiffType.ts'
 import { renderCss } from '../RenderCss/RenderCss.ts'
 import { renderDom } from '../RenderDom/RenderDom.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 import { renderIncremental } from '../RenderIncremental/RenderIncremental.ts'
 import * as RunningExtensionsStates from '../RunningExtensionsStates/RunningExtensionsStates.ts'
 
