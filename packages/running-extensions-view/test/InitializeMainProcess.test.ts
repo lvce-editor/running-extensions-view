@@ -3,8 +3,9 @@ import { get, RendererWorker, RpcId } from '@lvce-editor/rpc-registry'
 import { initializeMainProcess } from '../src/parts/InitializeMainProcess/InitializeMainProcess.ts'
 
 test('initializes a lazy main process connection through the renderer worker', async () => {
+  const connected = Promise.withResolvers<void>()
   using mockRendererRpc = RendererWorker.registerMockRpc({
-    'SendMessagePortToMainProcess.sendMessagePortToMainProcess'() {},
+    'SendMessagePortToMainProcess.sendMessagePortToMainProcess': connected.resolve,
   })
 
   await initializeMainProcess()
@@ -12,7 +13,7 @@ test('initializes a lazy main process connection through the renderer worker', a
 
   const rpc = get(RpcId.MainProcess)
   rpc.send('test')
-  await new Promise((resolve) => setTimeout(resolve, 0))
+  await connected.promise
   expect(mockRendererRpc.invocations).toEqual([
     ['SendMessagePortToMainProcess.sendMessagePortToMainProcess', expect.anything(), 'HandleElectronMessagePort.handleElectronMessagePort', 0],
   ])
