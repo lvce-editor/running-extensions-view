@@ -3,8 +3,9 @@ import { get, RendererWorker, RpcId } from '@lvce-editor/rpc-registry'
 import { initializeClipBoardWorker } from '../src/parts/InitializeClipBoardWorker/InitializeClipBoardWorker.ts'
 
 test('initializes a lazy direct connection to the clipboard worker', async () => {
+  const connected = Promise.withResolvers<void>()
   using mockRendererRpc = RendererWorker.registerMockRpc({
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToClipBoardWorker'() {},
+    'SendMessagePortToExtensionHostWorker.sendMessagePortToClipBoardWorker': connected.resolve,
   })
 
   await initializeClipBoardWorker()
@@ -12,7 +13,7 @@ test('initializes a lazy direct connection to the clipboard worker', async () =>
 
   const rpc = get(RpcId.ClipBoardWorker)
   rpc.send('test')
-  await new Promise((resolve) => setTimeout(resolve, 0))
+  await connected.promise
   expect(mockRendererRpc.invocations).toEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToClipBoardWorker', expect.anything(), 'ClipBoard.handleMessagePort', 0],
   ])

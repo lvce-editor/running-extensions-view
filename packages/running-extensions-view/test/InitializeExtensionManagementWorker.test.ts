@@ -3,8 +3,9 @@ import { get, RendererWorker, RpcId } from '@lvce-editor/rpc-registry'
 import { initializeExtensionManagementWorker } from '../src/parts/InitializeExtensionManagementWorker/InitializeExtensionManagementWorker.ts'
 
 test('initializes a lazy direct connection to the extension management worker', async () => {
+  const connected = Promise.withResolvers<void>()
   using mockRendererRpc = RendererWorker.registerMockRpc({
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToExtensionManagementWorker': () => {},
+    'SendMessagePortToExtensionHostWorker.sendMessagePortToExtensionManagementWorker': connected.resolve,
   })
 
   await initializeExtensionManagementWorker()
@@ -12,7 +13,7 @@ test('initializes a lazy direct connection to the extension management worker', 
 
   const rpc = get(RpcId.ExtensionManagementWorker)
   rpc.send('test')
-  await new Promise((resolve) => setTimeout(resolve, 0))
+  await connected.promise
   expect(mockRendererRpc.invocations).toEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToExtensionManagementWorker', expect.anything(), 'Extensions.handleMessagePort', 0],
   ])

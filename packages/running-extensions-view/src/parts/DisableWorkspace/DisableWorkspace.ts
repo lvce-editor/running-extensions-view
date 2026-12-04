@@ -5,7 +5,7 @@ export const disableWorkspace = async (state: RunningExtensionsState, index: num
   const { extensions } = state
   const extension = extensions[index]
   if (extension) {
-    await ExtensionManagementWorker.invoke('Extensions.disableWorkspace', extension.id)
+    await ExtensionManagementWorker.disableWorkspace(extension.id)
   }
   return state
 }
