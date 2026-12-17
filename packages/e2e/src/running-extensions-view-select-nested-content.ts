@@ -14,10 +14,9 @@ const waitForCondition = async (condition: () => Promise<void>): Promise<void> =
   await condition()
 }
 
-export const test: Test = async ({ Command, expect, Locator, RunningExtensions }: TestApi) => {
+export const test: Test = async ({ expect, Locator, RunningExtensions }: TestApi) => {
   await RunningExtensions.show()
-  await Command.execute(
-    'RunningExtensions.setExtensions',
+  await RunningExtensions.setExtensions(
     ['First', 'Second'].map((name, index) => ({
       activationEvent: 'onStartupFinished',
       activationTime: 1,
@@ -28,7 +27,9 @@ export const test: Test = async ({ Command, expect, Locator, RunningExtensions }
     })),
   )
 
-  const secondName = Locator('.RunningExtensionName').nth(1)
+  const names = Locator('.RunningExtensionName')
+  await expect(names).toHaveCount(2)
+  const secondName = names.nth(1)
   // eslint-disable-next-line e2e/no-direct-click -- verifies delegated selection from nested row content
   await secondName.click()
 

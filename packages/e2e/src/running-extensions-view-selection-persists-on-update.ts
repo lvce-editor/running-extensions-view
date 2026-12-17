@@ -14,7 +14,7 @@ const waitForCondition = async (condition: () => Promise<void>): Promise<void> =
   await condition()
 }
 
-export const test: Test = async ({ Command, expect, Locator, RunningExtensions }: TestApi) => {
+export const test: Test = async ({ expect, Locator, RunningExtensions }: TestApi) => {
   const extensions = ['First', 'Second'].map((name, index) => ({
     activationEvent: 'onStartupFinished',
     activationTime: 1,
@@ -24,9 +24,11 @@ export const test: Test = async ({ Command, expect, Locator, RunningExtensions }
     version: '1.0.0',
   }))
   await RunningExtensions.show()
-  await Command.execute('RunningExtensions.setExtensions', extensions)
+  await RunningExtensions.setExtensions(extensions)
 
-  const secondRow = Locator('.RunningExtension').nth(1)
+  const rows = Locator('.RunningExtension')
+  await expect(rows).toHaveCount(2)
+  const secondRow = rows.nth(1)
   const selectedRow = Locator('.RunningExtension.ExtensionActive')
   // eslint-disable-next-line e2e/no-direct-click -- verifies selection state across a data refresh
   await secondRow.click()
@@ -38,7 +40,7 @@ export const test: Test = async ({ Command, expect, Locator, RunningExtensions }
     name: `Updated ${extension.name}`,
     version: '2.0.0',
   }))
-  await Command.execute('RunningExtensions.setExtensions', updatedExtensions)
+  await RunningExtensions.setExtensions(updatedExtensions)
 
   await expect(selectedRow).toHaveCount(1)
   await waitForCondition(() => expect(selectedName).toHaveText('Updated Second'))

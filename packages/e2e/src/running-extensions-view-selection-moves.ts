@@ -14,10 +14,9 @@ const waitForCondition = async (condition: () => Promise<void>): Promise<void> =
   await condition()
 }
 
-export const test: Test = async ({ Command, expect, Locator, RunningExtensions }: TestApi) => {
+export const test: Test = async ({ expect, Locator, RunningExtensions }: TestApi) => {
   await RunningExtensions.show()
-  await Command.execute(
-    'RunningExtensions.setExtensions',
+  await RunningExtensions.setExtensions(
     ['First', 'Second'].map((name, index) => ({
       activationEvent: 'onStartupFinished',
       activationTime: 1,
@@ -29,6 +28,7 @@ export const test: Test = async ({ Command, expect, Locator, RunningExtensions }
   )
 
   const rows = Locator('.RunningExtension')
+  await expect(rows).toHaveCount(2)
   const firstRow = rows.nth(0)
   const secondRow = rows.nth(1)
   const selectedRow = Locator('.RunningExtension.ExtensionActive')
