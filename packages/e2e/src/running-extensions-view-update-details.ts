@@ -2,9 +2,9 @@ import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
 export const name = 'running-extensions-view-update-details'
 
-export const test: Test = async ({ Command, expect, Locator, RunningExtensions }: TestApi) => {
+export const test: Test = async ({ expect, Locator, RunningExtensions }: TestApi) => {
   await RunningExtensions.show()
-  await Command.execute('RunningExtensions.setExtensions', [
+  await RunningExtensions.setExtensions([
     {
       activationEvent: '',
       activationTime: 1,
@@ -21,7 +21,7 @@ export const test: Test = async ({ Command, expect, Locator, RunningExtensions }
   await expect(defaultIcon).toHaveCount(1)
   await expect(activationReason).toHaveCount(0)
 
-  await Command.execute('RunningExtensions.setExtensions', [
+  await RunningExtensions.setExtensions([
     {
       activationEvent: 'onCommand:sample.run',
       activationTime: 7.6,

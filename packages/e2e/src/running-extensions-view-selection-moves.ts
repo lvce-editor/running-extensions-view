@@ -14,10 +14,9 @@ const waitForCondition = async (condition: () => Promise<void>): Promise<void> =
   await condition()
 }
 
-export const test: Test = async ({ Command, expect, Locator, RunningExtensions }: TestApi) => {
+export const test: Test = async ({ expect, Locator, RunningExtensions }: TestApi) => {
   await RunningExtensions.show()
-  await Command.execute(
-    'RunningExtensions.setExtensions',
+  await RunningExtensions.setExtensions(
     ['First', 'Second'].map((name, index) => ({
       activationEvent: 'onStartupFinished',
       activationTime: 1,

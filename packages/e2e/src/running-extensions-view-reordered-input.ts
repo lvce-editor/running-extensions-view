@@ -2,7 +2,7 @@ import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
 export const name = 'running-extensions-view-reordered-input'
 
-export const test: Test = async ({ Command, expect, Locator, RunningExtensions }: TestApi) => {
+export const test: Test = async ({ expect, Locator, RunningExtensions }: TestApi) => {
   const first = {
     activationEvent: 'onStartupFinished',
     activationTime: 1,
@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, expect, Locator, RunningExtensions }
     version: '2.0.0',
   }
   await RunningExtensions.show()
-  await Command.execute('RunningExtensions.setExtensions', [first, second])
+  await RunningExtensions.setExtensions([first, second])
 
   const rows = Locator('.RunningExtension')
   const firstRow = rows.nth(0)
@@ -32,7 +32,7 @@ export const test: Test = async ({ Command, expect, Locator, RunningExtensions }
   await expect(firstId).toHaveText('first.extension')
   await expect(secondId).toHaveText('second.extension')
 
-  await Command.execute('RunningExtensions.setExtensions', [second, first])
+  await RunningExtensions.setExtensions([second, first])
 
   await expect(firstId).toHaveText('first.extension')
   await expect(firstVersion).toHaveText('1.0.0')
