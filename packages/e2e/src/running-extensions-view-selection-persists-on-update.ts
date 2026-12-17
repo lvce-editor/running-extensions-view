@@ -26,7 +26,9 @@ export const test: Test = async ({ expect, Locator, RunningExtensions }: TestApi
   await RunningExtensions.show()
   await RunningExtensions.setExtensions(extensions)
 
-  const secondRow = Locator('.RunningExtension').nth(1)
+  const rows = Locator('.RunningExtension')
+  await expect(rows).toHaveCount(2)
+  const secondRow = rows.nth(1)
   const selectedRow = Locator('.RunningExtension.ExtensionActive')
   // eslint-disable-next-line e2e/no-direct-click -- verifies selection state across a data refresh
   await secondRow.click()

@@ -1,6 +1,7 @@
 import { PlatformType } from '@lvce-editor/constants'
 import { DialogWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunningExtensionsState } from '../RunningExtensionsState/RunningExtensionsState.ts'
+import { getExtension } from '../GetExtension/GetExtension.ts'
 import { getIssuesUrl } from '../GetIssuesUrl/GetIssuesUrl.ts'
 import * as RunningExtensionsStrings from '../RunningExtensionsStrings/RunningExtensionsStrings.ts'
 
@@ -26,7 +27,7 @@ const applyOpenCommand = async (cmd: number, issuesUrl: string): Promise<void> =
 
 export const reportIssue = async (state: RunningExtensionsState, index: number): Promise<RunningExtensionsState> => {
   const { extensions, platform } = state
-  const extension = extensions[index]
+  const extension = getExtension(extensions, index)
   if (!extension || !extension.repository || typeof extension.repository !== 'string') {
     return state
   }

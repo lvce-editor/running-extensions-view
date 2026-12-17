@@ -27,7 +27,9 @@ export const test: Test = async ({ expect, Locator, RunningExtensions }: TestApi
     })),
   )
 
-  const secondName = Locator('.RunningExtensionName').nth(1)
+  const names = Locator('.RunningExtensionName')
+  await expect(names).toHaveCount(2)
+  const secondName = names.nth(1)
   // eslint-disable-next-line e2e/no-direct-click -- verifies delegated selection from nested row content
   await secondName.click()
 

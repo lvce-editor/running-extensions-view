@@ -28,6 +28,7 @@ export const test: Test = async ({ expect, Locator, RunningExtensions }: TestApi
   )
 
   const rows = Locator('.RunningExtension')
+  await expect(rows).toHaveCount(2)
   const firstRow = rows.nth(0)
   const secondRow = rows.nth(1)
   const selectedRow = Locator('.RunningExtension.ExtensionActive')
