@@ -1,6 +1,7 @@
 import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { RunningExtensionsState } from '../RunningExtensionsState/RunningExtensionsState.ts'
+import * as Diff2 from '../Diff2/Diff2.ts'
 import * as DiffType from '../DiffType/DiffType.ts'
 import { renderCss } from '../RenderCss/RenderCss.ts'
 import { renderDom } from '../RenderDom/RenderDom.ts'
@@ -21,9 +22,10 @@ const getRenderer = (diffType: number): ((oldState: RunningExtensionsState, newS
 }
 
 export const render2 = (uid: number, diffResult: readonly number[]): readonly RenderCommand[] | Promise<readonly RenderCommand[]> => {
+  const pendingDiffs = [...new Set([...diffResult, ...Diff2.diff2(uid)])]
   const { newState, oldState } = RunningExtensionsStates.get(uid)
   RunningExtensionsStates.set(uid, newState, newState)
-  const commands = diffResult.map((diffType) => getRenderer(diffType)(oldState, newState))
+  const commands = pendingDiffs.map((diffType) => getRenderer(diffType)(oldState, newState))
   if (!RendererProcess.isConnected()) return commands
   return renderDirect(uid, commands)
 }

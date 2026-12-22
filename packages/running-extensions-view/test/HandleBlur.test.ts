@@ -8,7 +8,7 @@ test('clears the context menu focus outline', () => {
     focusOutline: true,
   })
 
-  expect(handleBlur(state)).toEqual({
+  expect(handleBlur(state)).toStrictEqual({
     ...state,
     focusOutline: false,
   })

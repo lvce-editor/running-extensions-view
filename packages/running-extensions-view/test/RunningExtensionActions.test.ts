@@ -18,7 +18,7 @@ test('copyId writes the selected extension id', async () => {
     'ClipBoard.writeText'() {},
   })
   await expect(copyId(state, 0)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'sample.extension']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'sample.extension']])
 })
 
 test('copyId ignores an invalid index', async () => {
@@ -26,7 +26,7 @@ test('copyId ignores an invalid index', async () => {
     'ClipBoard.writeText'() {},
   })
   await expect(copyId(state, 4)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('disable disables the selected extension', async () => {
@@ -34,7 +34,7 @@ test('disable disables the selected extension', async () => {
     'Extensions.disable2'() {},
   })
   await expect(disable(state, 0)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([['Extensions.disable2', 'sample.extension', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.disable2', 'sample.extension', 2]])
 })
 
 test('disable ignores an invalid index', async () => {
@@ -42,7 +42,7 @@ test('disable ignores an invalid index', async () => {
     'Extensions.disable2'() {},
   })
   await expect(disable(state, 4)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('disableWorkspace disables the selected extension in the workspace', async () => {
@@ -50,7 +50,7 @@ test('disableWorkspace disables the selected extension in the workspace', async 
     'Extensions.disableWorkspace'() {},
   })
   await expect(disableWorkspace(state, 0)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([['Extensions.disableWorkspace', 'sample.extension']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.disableWorkspace', 'sample.extension']])
 })
 
 test('disableWorkspace ignores an invalid index', async () => {
@@ -58,7 +58,7 @@ test('disableWorkspace ignores an invalid index', async () => {
     'Extensions.disableWorkspace'() {},
   })
   await expect(disableWorkspace(state, 4)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('reportIssue ignores an extension without a repository', async () => {
@@ -66,7 +66,7 @@ test('reportIssue ignores an extension without a repository', async () => {
     'ConfirmPrompt.prompt'() {},
   })
   await expect(reportIssue(state, 0)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('reportIssue explains that issue reporting is unsupported for an invalid repository', async () => {
@@ -78,7 +78,7 @@ test('reportIssue explains that issue reporting is unsupported for an invalid re
     extensions: [createRunningExtension('sample.extension', { repository: 'not-a-url' })],
   }
   await expect(reportIssue(stateWithInvalidRepository, 0)).resolves.toBe(stateWithInvalidRepository)
-  expect(mockRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Reporting issues is not supported for this extension.', undefined]])
+  expect(mockRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'Reporting issues is not supported for this extension.', undefined]])
 })
 
 test('reportIssue opens GitHub issues externally on Electron', async () => {
@@ -90,7 +90,7 @@ test('reportIssue opens GitHub issues externally on Electron', async () => {
     extensions: [createRunningExtension('sample.extension', { repository: 'https://github.com/example/sample-extension' })],
   }
   await expect(reportIssue(stateWithRepository, 0)).resolves.toBe(stateWithRepository)
-  expect(mockRpc.invocations).toEqual([['Open.openExternal', 'https://github.com/example/sample-extension/issues']])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openExternal', 'https://github.com/example/sample-extension/issues']])
 })
 
 test('reportIssue opens GitHub issues in a new browser tab', async () => {
@@ -103,7 +103,7 @@ test('reportIssue opens GitHub issues in a new browser tab', async () => {
     platform: 1,
   }
   await expect(reportIssue(stateWithRepository, 0)).resolves.toBe(stateWithRepository)
-  expect(mockRpc.invocations).toEqual([['Open.openUrl', 'https://github.com/example/sample-extension/issues']])
+  expect(mockRpc.invocations).toStrictEqual([['Open.openUrl', 'https://github.com/example/sample-extension/issues']])
 })
 
 test('startProfile profiles the selected isolated extension worker and opens the result', async () => {
@@ -121,8 +121,8 @@ test('startProfile profiles the selected isolated extension worker and opens the
 
   await expect(startProfile(state, 0)).resolves.toBe(state)
 
-  expect(mockMainProcessRpc.invocations).toEqual([['ElectronDeveloper.takeWorkerCpuProfile', 7, 'Extension API (Electron): sample.extension']])
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/sample.cpuprofile']])
+  expect(mockMainProcessRpc.invocations).toStrictEqual([['ElectronDeveloper.takeWorkerCpuProfile', 7, 'Extension API (Electron): sample.extension']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/sample.cpuprofile']])
 })
 
 test('startProfile profiles the extension host window for a shared extension and opens the result', async () => {
@@ -144,8 +144,8 @@ test('startProfile profiles the extension host window for a shared extension and
 
   await expect(startProfile(sharedExtensionHostState, 0)).resolves.toBe(sharedExtensionHostState)
 
-  expect(mockMainProcessRpc.invocations).toEqual([['ElectronDeveloper.takeWindowCpuProfile', 7]])
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/shared.cpuprofile']])
+  expect(mockMainProcessRpc.invocations).toStrictEqual([['ElectronDeveloper.takeWindowCpuProfile', 7]])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/shared.cpuprofile']])
 })
 
 test('startProfile uses a custom worker name', async () => {
@@ -167,15 +167,15 @@ test('startProfile uses a custom worker name', async () => {
 
   await startProfile(stateWithCustomWorkerName, 0)
 
-  expect(mockMainProcessRpc.invocations).toEqual([['ElectronDeveloper.takeWorkerCpuProfile', 7, 'Sample Extension Worker']])
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/sample.cpuprofile']])
+  expect(mockMainProcessRpc.invocations).toStrictEqual([['ElectronDeveloper.takeWorkerCpuProfile', 7, 'Sample Extension Worker']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/sample.cpuprofile']])
 })
 
 test('startProfile ignores an invalid index', async () => {
   using mockRpc = RendererWorker.registerMockRpc({})
 
   await expect(startProfile(state, 4)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('startProfile shows an error when profiling fails', async () => {
@@ -195,9 +195,9 @@ test('startProfile shows an error when profiling fails', async () => {
 
   await startProfile(state, 0)
 
-  expect(mockMainProcessRpc.invocations).toEqual([['ElectronDeveloper.takeWorkerCpuProfile', 7, 'Extension API (Electron): sample.extension']])
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId']])
-  expect(mockDialogRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Profiling failed', undefined]])
+  expect(mockMainProcessRpc.invocations).toStrictEqual([['ElectronDeveloper.takeWorkerCpuProfile', 7, 'Extension API (Electron): sample.extension']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId']])
+  expect(mockDialogRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'Profiling failed', undefined]])
 })
 
 test('startProfile handles non-error failures', async () => {
@@ -217,9 +217,9 @@ test('startProfile handles non-error failures', async () => {
 
   await startProfile(state, 0)
 
-  expect(mockMainProcessRpc.invocations).toEqual([['ElectronDeveloper.takeWorkerCpuProfile', 7, 'Extension API (Electron): sample.extension']])
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId']])
-  expect(mockDialogRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Profiling failed', undefined]])
+  expect(mockMainProcessRpc.invocations).toStrictEqual([['ElectronDeveloper.takeWorkerCpuProfile', 7, 'Extension API (Electron): sample.extension']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId']])
+  expect(mockDialogRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'Profiling failed', undefined]])
 })
 
 test('startProfile explains that extension host profiling is unavailable outside Electron', async () => {
@@ -232,7 +232,7 @@ test('startProfile explains that extension host profiling is unavailable outside
   }
 
   await expect(startProfile(browserState, 0)).resolves.toBe(browserState)
-  expect(mockRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Extension host profiling is not available yet.', undefined]])
+  expect(mockRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'Extension host profiling is not available yet.', undefined]])
 })
 
 test('takeHeapSnapshot takes a snapshot of the selected isolated extension worker', async () => {
@@ -250,15 +250,17 @@ test('takeHeapSnapshot takes a snapshot of the selected isolated extension worke
 
   await expect(takeHeapSnapshot(state, 0)).resolves.toBe(state)
 
-  expect(mockMainProcessRpc.invocations).toEqual([['ElectronDeveloper.takeWorkerHeapSnapshot', 7, 'Extension API (Electron): sample.extension']])
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/sample.heapsnapshot']])
+  expect(mockMainProcessRpc.invocations).toStrictEqual([
+    ['ElectronDeveloper.takeWorkerHeapSnapshot', 7, 'Extension API (Electron): sample.extension'],
+  ])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/sample.heapsnapshot']])
 })
 
 test('takeHeapSnapshot ignores an invalid index', async () => {
   using mockRpc = RendererWorker.registerMockRpc({})
 
   await expect(takeHeapSnapshot(state, 4)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('takeHeapSnapshot uses a custom worker name', async () => {
@@ -280,8 +282,8 @@ test('takeHeapSnapshot uses a custom worker name', async () => {
 
   await takeHeapSnapshot(stateWithCustomWorkerName, 0)
 
-  expect(mockMainProcessRpc.invocations).toEqual([['ElectronDeveloper.takeWorkerHeapSnapshot', 7, 'Sample Extension Worker']])
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/sample.heapsnapshot']])
+  expect(mockMainProcessRpc.invocations).toStrictEqual([['ElectronDeveloper.takeWorkerHeapSnapshot', 7, 'Sample Extension Worker']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId'], ['Main.openUri', '/home/test/Downloads/sample.heapsnapshot']])
 })
 
 test('takeHeapSnapshot shows an error when the worker is not found', async () => {
@@ -301,9 +303,11 @@ test('takeHeapSnapshot shows an error when the worker is not found', async () =>
 
   await takeHeapSnapshot(state, 0)
 
-  expect(mockMainProcessRpc.invocations).toEqual([['ElectronDeveloper.takeWorkerHeapSnapshot', 7, 'Extension API (Electron): sample.extension']])
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId']])
-  expect(mockDialogRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Worker not found: Sample Extension Worker', undefined]])
+  expect(mockMainProcessRpc.invocations).toStrictEqual([
+    ['ElectronDeveloper.takeWorkerHeapSnapshot', 7, 'Extension API (Electron): sample.extension'],
+  ])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId']])
+  expect(mockDialogRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'Worker not found: Sample Extension Worker', undefined]])
 })
 
 test('takeHeapSnapshot handles non-error failures', async () => {
@@ -323,9 +327,11 @@ test('takeHeapSnapshot handles non-error failures', async () => {
 
   await takeHeapSnapshot(state, 0)
 
-  expect(mockMainProcessRpc.invocations).toEqual([['ElectronDeveloper.takeWorkerHeapSnapshot', 7, 'Extension API (Electron): sample.extension']])
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId']])
-  expect(mockDialogRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Snapshot failed', undefined]])
+  expect(mockMainProcessRpc.invocations).toStrictEqual([
+    ['ElectronDeveloper.takeWorkerHeapSnapshot', 7, 'Extension API (Electron): sample.extension'],
+  ])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId']])
+  expect(mockDialogRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'Snapshot failed', undefined]])
 })
 
 test('takeHeapSnapshot is unavailable outside electron', async () => {
@@ -337,7 +343,7 @@ test('takeHeapSnapshot is unavailable outside electron', async () => {
 
   await takeHeapSnapshot(browserState, 0)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('takeHeapSnapshot is unavailable for shared extension hosts', async () => {
@@ -349,5 +355,5 @@ test('takeHeapSnapshot is unavailable for shared extension hosts', async () => {
 
   await takeHeapSnapshot(sharedExtensionHostState, 0)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

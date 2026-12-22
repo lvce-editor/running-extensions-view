@@ -9,5 +9,5 @@ test('gets running extensions from the extension management worker', async () =>
   })
 
   await expect(getRunningExtensions('/test/assets', 1)).resolves.toBe(extensions)
-  expect(mockRpc.invocations).toEqual([['Extensions.getRunningExtensions', '/test/assets', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getRunningExtensions', '/test/assets', 1]])
 })

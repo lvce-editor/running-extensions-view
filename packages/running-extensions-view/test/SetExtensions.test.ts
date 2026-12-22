@@ -21,7 +21,7 @@ test('sets the running extensions in alphabetical order', () => {
   })
   const extensions = [createExtension('test.zebra', 'Zebra'), createExtension('test.alpha', 'Alpha')]
 
-  expect(setExtensions(state, extensions)).toEqual({
+  expect(setExtensions(state, extensions)).toStrictEqual({
     ...state,
     extensions: [extensions[1], extensions[0]],
   })
@@ -35,7 +35,7 @@ test('falls back to the extension id when the name is missing', () => {
   })
   const extensions = [createExtension('test.zebra', ''), createExtension('test.alpha', undefined)]
 
-  expect(setExtensions(state, extensions).extensions).toEqual([extensions[1], extensions[0]])
+  expect(setExtensions(state, extensions).extensions).toStrictEqual([extensions[1], extensions[0]])
 })
 
 test('sorts duplicate names by extension id', () => {
@@ -44,5 +44,5 @@ test('sorts duplicate names by extension id', () => {
   })
   const extensions = [createExtension('test.zebra', 'Shared Name'), createExtension('test.alpha', 'Shared Name')]
 
-  expect(setExtensions(state, extensions).extensions).toEqual([extensions[1], extensions[0]])
+  expect(setExtensions(state, extensions).extensions).toStrictEqual([extensions[1], extensions[0]])
 })

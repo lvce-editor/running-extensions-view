@@ -21,7 +21,7 @@ const expectedLoadingMessage = { childCount: 0, text: 'Loading running extension
 
 test('registers the context menu listener on the list', () => {
   const dom = getRunningExtensionsVirtualDom([], true)
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     childCount: 1,
     className: mergeClassNames('RunningExtensions', 'Grow'),
     onBlur: DomEventListenerFunctions.HandleBlur,
@@ -55,7 +55,7 @@ test('grows the populated list to fit the editor content', () => {
 
 test('renders a loading message before content is loaded', () => {
   const dom = getRunningExtensionsVirtualDom([], false)
-  expect(dom[2]).toEqual(expectedLoadingMessage)
+  expect(dom[2]).toStrictEqual(expectedLoadingMessage)
 })
 
 test('renders an empty message when no extensions are running', () => {
@@ -64,7 +64,7 @@ test('renders an empty message when no extensions are running', () => {
     className: 'RunningExtensionsEmpty',
     type: VirtualDomElements.Li,
   })
-  expect(dom[2]).toEqual(expectedEmptyMessage)
+  expect(dom[2]).toStrictEqual(expectedEmptyMessage)
 })
 
 test('renders running extension details and icon', () => {
@@ -136,7 +136,7 @@ test('renders a focus outline on the focused extension', () => {
   const dom = getRunningExtensionsVirtualDom([extension, extension], true, 1, -1, true)
 
   const rows = dom.filter((node) => node.type === VirtualDomElements.Li)
-  expect(rows).toEqual([
+  expect(rows).toStrictEqual([
     expect.objectContaining({ className: 'RunningExtension' }),
     expect.objectContaining({ className: mergeClassNames('RunningExtension', 'FocusOutline') }),
   ])

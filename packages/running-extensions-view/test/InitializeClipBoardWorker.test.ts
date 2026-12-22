@@ -9,12 +9,12 @@ test('initializes a lazy direct connection to the clipboard worker', async () =>
   })
 
   await initializeClipBoardWorker()
-  expect(mockRendererRpc.invocations).toEqual([])
+  expect(mockRendererRpc.invocations).toStrictEqual([])
 
   const rpc = get(RpcId.ClipBoardWorker)
   rpc.send('test')
   await connected.promise
-  expect(mockRendererRpc.invocations).toEqual([
+  expect(mockRendererRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToClipBoardWorker', expect.anything(), 'ClipBoard.handleMessagePort', 0],
   ])
   await rpc.dispose()
