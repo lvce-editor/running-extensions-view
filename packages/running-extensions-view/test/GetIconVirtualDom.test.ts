@@ -22,7 +22,7 @@ test('renders an image when the extension has an icon', () => {
     version: '1.2.3',
   })
 
-  expect(dom).toEqual(expectedImageDom)
+  expect(dom).toStrictEqual(expectedImageDom)
 })
 
 test('renders the default icon when the extension has no icon', () => {
@@ -35,7 +35,7 @@ test('renders the default icon when the extension has no icon', () => {
     version: '1.2.3',
   })
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 0,
       className: mergeClassNames('RunningExtensionIcon', 'RunningExtensionDefaultIcon', 'MaskIcon', 'MaskIconExtensions'),

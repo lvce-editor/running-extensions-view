@@ -17,7 +17,7 @@ test('uses full rendering for the initial dom', () => {
   }
   RunningExtensionsStates.set(1, oldState, newState)
 
-  expect(diff2(1)).toEqual([DiffType.RenderDom])
+  expect(diff2(1)).toStrictEqual([DiffType.RenderDom])
 })
 
 test('uses incremental rendering after the initial dom', () => {
@@ -33,5 +33,5 @@ test('uses incremental rendering after the initial dom', () => {
   }
   RunningExtensionsStates.set(2, oldState, newState)
 
-  expect(diff2(2)).toEqual([DiffType.RenderIncremental])
+  expect(diff2(2)).toStrictEqual([DiffType.RenderIncremental])
 })

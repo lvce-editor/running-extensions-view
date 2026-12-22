@@ -26,6 +26,6 @@ test('returns patches for changed extensions', () => {
 
   expect(result[0]).toBe(ViewletCommand.SetPatches)
   expect(result[1]).toBe(1)
-  expect(result[2]).toEqual(expect.any(Array))
+  expect(result[2]).toStrictEqual(expect.any(Array))
   expect(result[2]).not.toHaveLength(0)
 })

@@ -49,7 +49,7 @@ test('renders extension details', () => {
     version: '1.2.3',
   })
 
-  expect(dom).toEqual(expectedDom)
+  expect(dom).toStrictEqual(expectedDom)
 })
 
 test('uses the extension id when the name is empty', () => {

@@ -18,10 +18,10 @@ test('loads running extensions in alphabetical order', async () => {
     platform: 1,
   } as unknown as RunningExtensionsState
 
-  await expect(loadContent(state)).resolves.toEqual({
+  await expect(loadContent(state)).resolves.toStrictEqual({
     ...state,
     extensions: [extensions[1], extensions[0]],
     loaded: true,
   })
-  expect(mockRpc.invocations).toEqual([['Extensions.getRunningExtensions', '/test/assets', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getRunningExtensions', '/test/assets', 1]])
 })

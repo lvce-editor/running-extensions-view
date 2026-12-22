@@ -9,12 +9,12 @@ test('initializes a lazy direct connection to the extension management worker', 
   })
 
   await initializeExtensionManagementWorker()
-  expect(mockRendererRpc.invocations).toEqual([])
+  expect(mockRendererRpc.invocations).toStrictEqual([])
 
   const rpc = get(RpcId.ExtensionManagementWorker)
   rpc.send('test')
   await connected.promise
-  expect(mockRendererRpc.invocations).toEqual([
+  expect(mockRendererRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToExtensionManagementWorker', expect.anything(), 'Extensions.handleMessagePort', 0],
   ])
   await rpc.dispose()

@@ -17,12 +17,14 @@ test('shows the context menu for the selected extension', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'ContextMenu.show2'() {},
   })
-  await expect(handleContextMenu(state, 10, 120)).resolves.toEqual({
+  await expect(handleContextMenu(state, 10, 120)).resolves.toStrictEqual({
     ...state,
     focusedIndex: 1,
     focusOutline: true,
   })
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 7, MenuEntryId.RunningExtensions, 10, 120, { menuId: MenuEntryId.RunningExtensions }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['ContextMenu.show2', 7, MenuEntryId.RunningExtensions, 10, 120, { menuId: MenuEntryId.RunningExtensions }],
+  ])
 })
 
 test('shows the context menu for the first extension', async () => {
@@ -30,7 +32,9 @@ test('shows the context menu for the first extension', async () => {
     'ContextMenu.show2'() {},
   })
   await handleContextMenu(state, 0, 100)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 7, MenuEntryId.RunningExtensions, 0, 100, { menuId: MenuEntryId.RunningExtensions }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['ContextMenu.show2', 7, MenuEntryId.RunningExtensions, 0, 100, { menuId: MenuEntryId.RunningExtensions }],
+  ])
 })
 
 test('ignores an event outside the list', async () => {
@@ -38,5 +42,5 @@ test('ignores an event outside the list', async () => {
     'ContextMenu.show2'() {},
   })
   await expect(handleContextMenu(state, 10, 180)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

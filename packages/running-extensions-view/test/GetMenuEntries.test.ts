@@ -9,7 +9,7 @@ test('returns the running extension menu in electron', () => {
   const entries = getMenuEntries(
     createRunningExtensionsState({ extensions: [createRunningExtension('sample.extension', { isolated: true })], focusedIndex: 0, platform: 2 }),
   )
-  expect(entries).toEqual([
+  expect(entries).toStrictEqual([
     { args: [0], command: 'RunningExtensions.copyId', flags: MenuItemFlags.None, id: 'copyId', label: 'Copy id (sample.extension)' },
     { args: [0], command: 'RunningExtensions.reportIssue', flags: MenuItemFlags.None, id: 'reportIssue', label: 'Report Issue' },
     { command: '', flags: MenuItemFlags.Separator, id: 'separator1', label: '' },
@@ -43,9 +43,9 @@ test('does not show the heap snapshot entry for a shared extension host', () => 
 })
 
 test('returns no entries without a focused extension', () => {
-  expect(getMenuEntries(createRunningExtensionsState({ extensions: [], focusedIndex: -1 }))).toEqual([])
+  expect(getMenuEntries(createRunningExtensionsState({ extensions: [], focusedIndex: -1 }))).toStrictEqual([])
 })
 
 test('returns the menu entry id', () => {
-  expect(getMenuEntryIds()).toEqual([MenuEntryId.RunningExtensions])
+  expect(getMenuEntryIds()).toStrictEqual([MenuEntryId.RunningExtensions])
 })
